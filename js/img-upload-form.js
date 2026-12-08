@@ -1,4 +1,5 @@
 import { initValidation } from './validation';
+import { resetEffects } from './effects';
 
 const SCALE_STEP = 25;
 const SCALE_MIN = 25;
@@ -50,20 +51,22 @@ function closeUploadForm() {
   document.removeEventListener('keydown', onDocumentEscKeydown);
 }
 
+scaleSmallerButton.addEventListener('click', () => {
+  updateScale(Math.max(scale - SCALE_STEP, SCALE_MIN));
+});
+
+scaleBiggerButton.addEventListener('click', () => {
+  updateScale(Math.min(scale + SCALE_STEP, SCALE_MAX));
+});
+
 const openUploadForm = () => {
+  resetEffects();
+
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
 
   closeButton.addEventListener('click', onCloseButtonClick);
   document.addEventListener('keydown', onDocumentEscKeydown);
-
-  scaleSmallerButton.addEventListener('click', () => {
-    updateScale(Math.max(scale - SCALE_STEP, SCALE_MIN));
-  });
-
-  scaleBiggerButton.addEventListener('click', () => {
-    updateScale(Math.min(scale + SCALE_STEP, SCALE_MAX));
-  });
 };
 
 uploadInput.addEventListener('change', (evt) => {
@@ -74,13 +77,7 @@ uploadInput.addEventListener('change', (evt) => {
 });
 
 uploadForm.addEventListener('submit', (evt) => {
-  evt.preventDefault();
-
-  const isValid = pristine.validate();
-
-  if (isValid) {
-    window.console.log('Можно отправлять');
-  } else {
-    window.console.log('Форма невалидна');
+  if (!pristine.validate()) {
+    evt.preventDefault();
   }
 });
