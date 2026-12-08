@@ -28,11 +28,8 @@ const validateComment = (value) => value.trim().length <= MAX_COMMENT_LENGTH;
 const initValidation = (form) => {
   const pristine = new Pristine(form, {
     classTo: 'img-upload__field-wrapper',
-    errorClass: 'img-upload__field-wrapper--error',
-    successClass: 'img-upload__field-wrapper--valid',
     errorTextParent: 'img-upload__field-wrapper',
-    errorTextTag: 'div',
-    errorTextClass: 'img-upload__error'
+    errorTextClass: 'img-upload__field-wrapper--error'
   });
 
   const hashtagInput = form.querySelector('[name="hashtags"]');
