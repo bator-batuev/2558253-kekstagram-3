@@ -19,7 +19,7 @@ const onDocumentEscKeydown = (evt) => {
 };
 
 function closeUploadForm() {
-  uploadInput.value = '';
+  pristine.reset();
   uploadForm.reset();
 
   uploadOverlay.classList.add('hidden');

@@ -38,15 +38,6 @@ const initValidation = (form) => {
   const hashtagInput = form.querySelector('[name="hashtags"]');
   const commentInput = form.querySelector('[name="description"]');
 
-  hashtagInput.addEventListener('input', () => {
-    if (hashtagInput.value.trim() === '') {
-      pristine.reset(hashtagInput);
-      return;
-    }
-
-    pristine.validate(hashtagInput);
-  });
-
   pristine.addValidator(
     hashtagInput,
     validateHashtagCount,
@@ -66,7 +57,7 @@ const initValidation = (form) => {
   pristine.addValidator(
     hashtagInput,
     validateHashtagFormat,
-    `Хэштег должен начинаться с #, содержать только буквы и цифры, быть не длинее ${MAX_HASHTAG_LENGTH - 1} символов`,
+    `Хэштег должен начинаться с #, содержать только буквы и цифры, быть не длиннее ${MAX_HASHTAG_LENGTH - 1} символов`,
     1,
     true
   );
@@ -76,6 +67,15 @@ const initValidation = (form) => {
     validateComment,
     `Длина комментария не должна превышать ${MAX_COMMENT_LENGTH} символов`
   );
+
+  const stopEscPropagation = (evt) => {
+    if (evt.key === 'Escape') {
+      evt.stopPropagation();
+    }
+  };
+
+  hashtagInput.addEventListener('keydown', stopEscPropagation);
+  commentInput.addEventListener('keydown', stopEscPropagation);
 
   return pristine;
 };
