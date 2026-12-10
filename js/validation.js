@@ -3,6 +3,8 @@ const MAX_HASHTAG_LENGTH = 20;
 const HASHTAG_REGEX = /^#[a-zа-яё0-9]{1,19}$/i;
 const MAX_COMMENT_LENGTH = 140;
 
+const textFieldset = document.querySelector('.img-upload__text');
+
 const getHashtags = (value) => value
   .trim()
   .toLowerCase()
@@ -28,11 +30,8 @@ const validateComment = (value) => value.trim().length <= MAX_COMMENT_LENGTH;
 const initValidation = (form) => {
   const pristine = new Pristine(form, {
     classTo: 'img-upload__field-wrapper',
-    errorClass: 'img-upload__field-wrapper--error',
-    successClass: 'img-upload__field-wrapper--valid',
     errorTextParent: 'img-upload__field-wrapper',
-    errorTextTag: 'div',
-    errorTextClass: 'img-upload__error'
+    errorTextClass: 'img-upload__field-wrapper--error'
   });
 
   const hashtagInput = form.querySelector('[name="hashtags"]');
@@ -68,14 +67,11 @@ const initValidation = (form) => {
     `Длина комментария не должна превышать ${MAX_COMMENT_LENGTH} символов`
   );
 
-  const stopEscPropagation = (evt) => {
+  textFieldset.addEventListener('keydown', (evt) => {
     if (evt.key === 'Escape') {
       evt.stopPropagation();
     }
-  };
-
-  hashtagInput.addEventListener('keydown', stopEscPropagation);
-  commentInput.addEventListener('keydown', stopEscPropagation);
+  });
 
   return pristine;
 };

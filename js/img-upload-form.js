@@ -1,9 +1,28 @@
 import { initValidation } from './validation';
+import { resetEffects } from './effects';
+
+const SCALE_STEP = 25;
+const SCALE_MIN = 25;
+const SCALE_MAX = 100;
+const SCALE_DEFAULT = 100;
 
 const uploadForm = document.querySelector('.img-upload__form');
-const uploadInput = document.querySelector('.img-upload__input');
-const uploadOverlay = document.querySelector('.img-upload__overlay');
-const closeButton = document.querySelector('.img-upload__cancel');
+const uploadInput = uploadForm.querySelector('.img-upload__input');
+const uploadOverlay = uploadForm.querySelector('.img-upload__overlay');
+const closeButton = uploadForm.querySelector('.img-upload__cancel');
+
+const scaleSmallerButton = uploadForm.querySelector('.scale__control--smaller');
+const scaleBiggerButton = uploadForm.querySelector('.scale__control--bigger');
+const scaleValueInput = uploadForm.querySelector('.scale__control--value');
+const imagePreview = uploadForm.querySelector('.img-upload__preview img');
+
+let scale = SCALE_DEFAULT;
+
+const updateScale = (value) => {
+  scale = value;
+  scaleValueInput.value = `${scale}%`;
+  imagePreview.style.transform = `scale(${scale / 100})`;
+};
 
 const pristine = initValidation(uploadForm);
 
@@ -21,6 +40,7 @@ const onDocumentEscKeydown = (evt) => {
 function closeUploadForm() {
   pristine.reset();
   uploadForm.reset();
+  updateScale(SCALE_DEFAULT);
 
   uploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
@@ -29,7 +49,17 @@ function closeUploadForm() {
   document.removeEventListener('keydown', onDocumentEscKeydown);
 }
 
+scaleSmallerButton.addEventListener('click', () => {
+  updateScale(Math.max(scale - SCALE_STEP, SCALE_MIN));
+});
+
+scaleBiggerButton.addEventListener('click', () => {
+  updateScale(Math.min(scale + SCALE_STEP, SCALE_MAX));
+});
+
 const openUploadForm = () => {
+  resetEffects();
+
   uploadOverlay.classList.remove('hidden');
   document.body.classList.add('modal-open');
 
@@ -45,13 +75,7 @@ uploadInput.addEventListener('change', (evt) => {
 });
 
 uploadForm.addEventListener('submit', (evt) => {
-  evt.preventDefault();
-
-  const isValid = pristine.validate();
-
-  if (isValid) {
-    window.console.log('Можно отправлять');
-  } else {
-    window.console.log('Форма невалидна');
+  if (!pristine.validate()) {
+    evt.preventDefault();
   }
 });
