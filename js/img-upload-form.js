@@ -24,8 +24,6 @@ const updateScale = (value) => {
   imagePreview.style.transform = `scale(${scale / 100})`;
 };
 
-const resetScale = () => updateScale(SCALE_DEFAULT);
-
 const pristine = initValidation(uploadForm);
 
 const onCloseButtonClick = () => {
@@ -42,7 +40,7 @@ const onDocumentEscKeydown = (evt) => {
 function closeUploadForm() {
   pristine.reset();
   uploadForm.reset();
-  resetScale();
+  updateScale(SCALE_DEFAULT);
 
   uploadOverlay.classList.add('hidden');
   document.body.classList.remove('modal-open');

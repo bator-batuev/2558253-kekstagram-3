@@ -3,6 +3,8 @@ const MAX_HASHTAG_LENGTH = 20;
 const HASHTAG_REGEX = /^#[a-zа-яё0-9]{1,19}$/i;
 const MAX_COMMENT_LENGTH = 140;
 
+const textFieldset = document.querySelector('.img-upload__text');
+
 const getHashtags = (value) => value
   .trim()
   .toLowerCase()
@@ -65,14 +67,11 @@ const initValidation = (form) => {
     `Длина комментария не должна превышать ${MAX_COMMENT_LENGTH} символов`
   );
 
-  const stopEscPropagation = (evt) => {
+  textFieldset.addEventListener('keydown', (evt) => {
     if (evt.key === 'Escape') {
       evt.stopPropagation();
     }
-  };
-
-  hashtagInput.addEventListener('keydown', stopEscPropagation);
-  commentInput.addEventListener('keydown', stopEscPropagation);
+  });
 
   return pristine;
 };
