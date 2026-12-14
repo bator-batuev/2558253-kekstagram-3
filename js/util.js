@@ -1,3 +1,16 @@
+const DATA_ERROR_SHOW_TIME = 5000;
+
+const showDataErrorMessage = () => {
+  const template = document.querySelector('#data-error');
+  const errorElement = template.content.firstElementChild.cloneNode(true);
+
+  document.body.append(errorElement);
+
+  setTimeout(() => {
+    errorElement.remove();
+  }, DATA_ERROR_SHOW_TIME);
+};
+
 const getRandomInt = (min, max) => {
   const minInteger = Math.ceil(Math.min(Math.abs(min),Math.abs(max)));
   const maxInteger = Math.floor(Math.max(Math.abs(min),Math.abs(max)));
@@ -28,4 +41,4 @@ const getUniqueId = (min, max) => {
   };
 };
 
-export { getRandomInt, getRandomArrayElement, getUniqueId };
+export { showDataErrorMessage, getRandomInt, getRandomArrayElement, getUniqueId };

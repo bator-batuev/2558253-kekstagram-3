@@ -1,9 +1,15 @@
-import { generatePhotos } from './data';
 import { renderThumbnails } from './thumbnails';
+import { getData } from './api';
+import { showDataErrorMessage } from './util';
+
 import './img-upload-form';
 import './effects';
 
-const pictures = generatePhotos();
-renderThumbnails(pictures);
+getData()
+  .then((picture) => {
+    renderThumbnails(picture);
+  })
+  .catch(() => {
+    showDataErrorMessage();
+  });
 
-window.console.log(pictures);
