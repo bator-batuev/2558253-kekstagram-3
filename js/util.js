@@ -11,6 +11,70 @@ const showDataErrorMessage = () => {
   }, DATA_ERROR_SHOW_TIME);
 };
 
+const showSubmitSuccessMessage = () => {
+  const template = document.querySelector('#success');
+  const successElement = template.content.firstElementChild.cloneNode(true);
+  const closeButton = successElement.querySelector('.success__button');
+
+  const closeMessage = () => {
+    successElement.remove();
+    document.removeEventListener('keydown', onDocumentKeydown);
+    document.removeEventListener('click', onDocumentClick);
+  };
+
+  function onDocumentKeydown(evt) {
+    if (evt.key === 'Escape') {
+      evt.preventDefault();
+      closeMessage();
+    }
+  }
+
+  function onDocumentClick(evt) {
+    if (!evt.target.closest('.success__inner')) {
+      closeMessage();
+    }
+  }
+
+  closeButton.addEventListener('click', closeMessage);
+  document.addEventListener('keydown', onDocumentKeydown);
+  document.addEventListener('click', onDocumentClick);
+
+  document.body.append(successElement);
+};
+
+const showSubmitErrorMessage = () => {
+  const template = document.querySelector('#error');
+  const errorElement = template.content.firstElementChild.cloneNode(true);
+
+  const closeButton = errorElement.querySelector('.error__button');
+
+  const closeMessage = () => {
+    errorElement.remove();
+    document.removeEventListener('keydown', onDocumentKeydown, true);
+    document.removeEventListener('click', onDocumentClick);
+  };
+
+  function onDocumentKeydown(evt) {
+    if (evt.key === 'Escape') {
+      evt.preventDefault();
+      evt.stopPropagation();
+      closeMessage();
+    }
+  }
+
+  function onDocumentClick(evt) {
+    if (!evt.target.closest('.error__inner')) {
+      closeMessage();
+    }
+  }
+
+  closeButton.addEventListener('click', closeMessage);
+  document.addEventListener('keydown', onDocumentKeydown, true);
+  document.addEventListener('click', onDocumentClick);
+
+  document.body.append(errorElement);
+};
+
 const getRandomInt = (min, max) => {
   const minInteger = Math.ceil(Math.min(Math.abs(min),Math.abs(max)));
   const maxInteger = Math.floor(Math.max(Math.abs(min),Math.abs(max)));
@@ -41,4 +105,4 @@ const getUniqueId = (min, max) => {
   };
 };
 
-export { showDataErrorMessage, getRandomInt, getRandomArrayElement, getUniqueId };
+export { showDataErrorMessage, showSubmitSuccessMessage, showSubmitErrorMessage, getRandomInt, getRandomArrayElement, getUniqueId };
