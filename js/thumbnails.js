@@ -21,7 +21,13 @@ const createThumbnail = (picture) => {
   return pictureElement;
 };
 
+const clearThumbnails = () => {
+  picturesContainer.querySelectorAll('.picture').forEach((picture) => picture.remove());
+};
+
 const renderThumbnails = (pictures) => {
+  clearThumbnails();
+
   const picturesFragment = document.createDocumentFragment();
 
   pictures.forEach((picture) => {

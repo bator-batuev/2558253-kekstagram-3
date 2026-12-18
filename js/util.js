@@ -105,4 +105,27 @@ const getUniqueId = (min, max) => {
   };
 };
 
-export { showDataErrorMessage, showSubmitSuccessMessage, showSubmitErrorMessage, getRandomInt, getRandomArrayElement, getUniqueId };
+function debounce (callback, timeoutDelay = 500) {
+  let timeoutId;
+
+  return (...rest) => {
+    clearTimeout(timeoutId);
+
+    timeoutId = setTimeout(() => callback.apply(this, rest), timeoutDelay);
+  };
+}
+
+function throttle (callback, delayBetweenFrames) {
+  let lastTime = 0;
+
+  return (...rest) => {
+    const now = Date.now();
+
+    if (now - lastTime < delayBetweenFrames){
+      callback.apply(this, rest);
+      lastTime = now;
+    }
+  };
+}
+
+export { showDataErrorMessage, showSubmitSuccessMessage, showSubmitErrorMessage, getRandomInt, getRandomArrayElement, getUniqueId, debounce, throttle };
