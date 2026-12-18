@@ -1,5 +1,6 @@
 import { initValidation } from './validation';
 import { resetEffects } from './effects';
+import { sendData } from './api';
 
 const SCALE_STEP = 25;
 const SCALE_MIN = 25;
@@ -10,6 +11,7 @@ const uploadForm = document.querySelector('.img-upload__form');
 const uploadInput = uploadForm.querySelector('.img-upload__input');
 const uploadOverlay = uploadForm.querySelector('.img-upload__overlay');
 const closeButton = uploadForm.querySelector('.img-upload__cancel');
+const submitButton = uploadForm.querySelector('.img-upload__submit');
 
 const scaleSmallerButton = uploadForm.querySelector('.scale__control--smaller');
 const scaleBiggerButton = uploadForm.querySelector('.scale__control--bigger');
@@ -74,8 +76,23 @@ uploadInput.addEventListener('change', (evt) => {
   }
 });
 
-uploadForm.addEventListener('submit', (evt) => {
-  if (!pristine.validate()) {
+const setUploadFormSubmit = (onSuccess, onError) => {
+  uploadForm.addEventListener('submit', (evt) => {
     evt.preventDefault();
-  }
-});
+
+    if (!pristine.validate()) {
+      return;
+    }
+
+    submitButton.disabled = true;
+
+    sendData(new FormData(uploadForm))
+      .then(onSuccess)
+      .catch(onError)
+      .finally(() => {
+        submitButton.disabled = false;
+      });
+  });
+};
+
+export { setUploadFormSubmit, closeUploadForm };
